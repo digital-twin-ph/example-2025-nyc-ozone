@@ -410,12 +410,6 @@
           "dialog": "Value columns"
         },
         {
-          "fill": "table-measure-key",
-          "label": "Name for the column holding the variable names",
-          "value": "variable",
-          "dialog": "Tabular data"
-        },
-        {
           "click": "#table-save",
           "label": "Apply",
           "dialog": "Tabular data"
@@ -495,7 +489,7 @@
         {
           "choose": "chart-panels-by",
           "label": "One panel per",
-          "value": "variable"
+          "value": "measure"
         },
         {
           "choose": "chart-panel-mark-count",
@@ -543,7 +537,7 @@
         },
         {
           "see": "four panels on one date axis; on 7 June the PM2.5 peak and the most visits of the shaded weeks, though not of the three months",
-          "check": "one panel per variable"
+          "check": "one panel per measure"
         }
       ]
     },
