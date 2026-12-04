@@ -802,8 +802,8 @@
           "select": "city"
         },
         {
-          "click": "#edit-study-area",
-          "label": "Select area on map",
+          "click": "#configure-step",
+          "label": "Configure…",
           "opens": "Choose your study area"
         },
         {
