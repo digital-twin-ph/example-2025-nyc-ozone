@@ -191,7 +191,7 @@
         },
         {
           "fill": "chart-label",
-          "label": "Results tab name",
+          "label": "Label",
           "value": "Asthma ED visits, ages 5 to 17, 1 to 14 June 2023"
         },
         {
@@ -245,7 +245,7 @@
         },
         {
           "fill": "table-label",
-          "label": "Results tab name",
+          "label": "Label",
           "value": "The smoke days, with ozone and PM2.5"
         },
         {
@@ -295,7 +295,7 @@
         },
         {
           "fill": "table-label",
-          "label": "Results tab name",
+          "label": "Label",
           "value": "Daily asthma ED visits and exposures, 2016 to 2025"
         },
         {
@@ -478,7 +478,7 @@
         },
         {
           "fill": "chart-label",
-          "label": "Results tab name",
+          "label": "Label",
           "value": "Visits and the air, May to July 2023"
         },
         {
@@ -765,7 +765,7 @@
         },
         {
           "fill": "table-label",
-          "label": "Results tab name",
+          "label": "Label",
           "value": "Visits per 10 ppb of ozone, adjusted"
         },
         {
@@ -975,7 +975,7 @@
         },
         {
           "fill": "source-label",
-          "label": "Name",
+          "label": "Label",
           "value": "Ozone monitors"
         },
         {
@@ -1034,7 +1034,7 @@
         },
         {
           "fill": "map-label",
-          "label": "Results tab name",
+          "label": "Label",
           "value": "New York City and its ozone monitors"
         },
         {
@@ -1204,7 +1204,7 @@
         },
         {
           "fill": "source-label",
-          "label": "Name",
+          "label": "Label",
           "value": "NO₂ monitors"
         },
         {
@@ -1395,7 +1395,7 @@
         },
         {
           "fill": "table-label",
-          "label": "Results tab name",
+          "label": "Label",
           "value": "Satellite NO₂ at the monitors, 1 to 14 June 2023"
         },
         {
@@ -1495,7 +1495,7 @@
         },
         {
           "fill": "table-label",
-          "label": "Results tab name",
+          "label": "Label",
           "value": "Satellite and ground NO₂ by monitor and day"
         },
         {
