@@ -123,7 +123,7 @@
           "dialog": "Tabular data"
         },
         {
-          "click": "#table-save",
+          "click": "#table-dialog #config-apply",
           "label": "Apply",
           "dialog": "Tabular data"
         },
@@ -410,7 +410,7 @@
           "dialog": "Value columns"
         },
         {
-          "click": "#table-save",
+          "click": "#table-dialog #config-apply",
           "label": "Apply",
           "dialog": "Tabular data"
         },
@@ -640,7 +640,7 @@
           "dialog": "Tabular data"
         },
         {
-          "click": "#table-save",
+          "click": "#table-dialog #config-apply",
           "label": "Apply",
           "dialog": "Tabular data"
         },
@@ -804,18 +804,18 @@
         {
           "click": "#configure-step",
           "label": "Configure…",
-          "opens": "Choose your study area"
+          "opens": "Study area"
         },
         {
           "click": "#area-boundary-source summary",
           "label": "Use an administrative boundary",
-          "dialog": "Choose your study area"
+          "dialog": "Study area"
         },
         {
           "fill": "area-iso",
           "label": "Country",
           "value": "United States of America",
-          "dialog": "Choose your study area"
+          "dialog": "Study area"
         },
         {
           "note": "Level stays at ADM2, the counties."
@@ -823,7 +823,7 @@
         {
           "click": "#area-boundary-check",
           "label": "Check this level",
-          "dialog": "Choose your study area"
+          "dialog": "Study area"
         },
         {
           "pick": "area-boundary-pick",
@@ -835,17 +835,17 @@
             "Queens",
             "Richmond · 40.58° N, 74.17° W"
           ],
-          "dialog": "Choose your study area"
+          "dialog": "Study area"
         },
         {
           "click": "#area-boundary-use",
           "label": "Use the selected units",
-          "dialog": "Choose your study area"
+          "dialog": "Study area"
         },
         {
-          "click": "#area-apply",
-          "label": "Apply study area",
-          "dialog": "Choose your study area"
+          "click": "#area-dialog #config-apply",
+          "label": "Apply",
+          "dialog": "Study area"
         },
         {
           "note": "The ozone monitors: the authors' site-day file carries each monitor's position on every day it reported. The package is already on this device from the first workflow."
@@ -915,7 +915,7 @@
           "dialog": "Tabular data"
         },
         {
-          "click": "#table-save",
+          "click": "#table-dialog #config-apply",
           "label": "Apply",
           "dialog": "Tabular data"
         },
@@ -1144,7 +1144,7 @@
           "dialog": "Tabular data"
         },
         {
-          "click": "#table-save",
+          "click": "#table-dialog #config-apply",
           "label": "Apply",
           "dialog": "Tabular data"
         },
