@@ -59,6 +59,25 @@ From their archived `Source_Data/Tables/Main_02.csv`, a multipollutant model of 
 There is no published or preprint paper; these are the authors' archived outputs. A by-hand check needs no model: on
 7 June 2023, during the Canadian smoke, 49 visits against a mean of 25 on 1 to 5 June.
 
+## Notes and Writing towards
+
+The project targets **Publication** (`publication`), assembled on Fieldwork's live canvas without fetching or embedding
+any restricted NYC.gov counts or EPA monitor readings (`0` embedded table rows).
+
+It carries **12 authored notes** across Introduction, Methods, Results, and Discussion:
+
+- **1 original Introduction note** preserved verbatim with its bundled diagram (`docs/ground-and-satellite-no2.svg`,
+  contrasting Sentinel-5P TROPOMI tropospheric NO₂ columns against street-level monitors).
+- **11 illustrative draft notes** (explicitly marked *Draft for practitioner review*) completing the IMRaD outline:
+  study context and three linked study objectives under Introduction; data sources, digest-verification checks, and
+  time-series/spatial methods under Methods; three Results findings answering the three objectives across all six
+  workflows (2016–2025 ten-year series and June 2023 smoke episode, W4 adjusted Poisson regression reproducing `O₃` RR
+  `1.0609` [`1.0348–1.0877`] per `10 ppb`, five-borough ozone monitor map, and Sentinel-5P vs. ground NO₂ comparison);
+  and principal finding, methodological verification, and study/custody limitations under Discussion.
+
+All eight writable Publication draft parts (Title, Affiliations/keywords, structured Abstract, Conclusions, and Data
+availability) are populated as illustrative drafts for practitioner review.
+
 ## What this does not establish
 
 - That the city's terms permit more than fetching and analysing the authors' openly published package locally.
@@ -68,7 +87,7 @@ There is no published or preprint paper; these are the authors' archived outputs
 
 | File | What it holds |
 | --- | --- |
-| `fieldwork-project.json.gz` | The Fieldwork project: the workflows, where the tables come from and the five borough outlines, and the Introduction's note with its diagram; no counts and no monitor readings |
+| `fieldwork-project.json.gz` | The Fieldwork project: six workflows, remote fetch descriptors, five borough outlines, the original Introduction diagram note, Publication target, and illustrative draft notes; no counts and no monitor readings |
 | `provenance.json` | The fetch: URL, the file inside the package, both digests |
 | `docs/ground-and-satellite-no2.svg` | The diagram in the Introduction's note: what a monitor and the satellite each measure, and how the sixth workflow puts them side by side |
 | `manual.json` | How to build all six workflows by hand, step by step. Fieldwork shows it in the Manual tab, and its from-scratch test performs it |
