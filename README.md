@@ -61,22 +61,41 @@ There is no published or preprint paper; these are the authors' archived outputs
 
 ## Notes and Writing towards
 
-The project targets **Publication** (`publication`), assembled on Fieldwork's live canvas without fetching or embedding
-any restricted NYC.gov counts or EPA monitor readings (`0` embedded table rows).
+The project targets **Publication** (`publication`) and **Story Map** (`story-map`), assembled on Fieldwork's live
+canvas without fetching or embedding any restricted NYC.gov counts or EPA monitor readings (`0` embedded table rows).
 
-It carries **12 authored notes** across Introduction, Methods, Results, and Discussion:
+It carries **13 authored notes** across Introduction, Methods, Results, and Discussion, plus a **5-chapter Story Map**
+backed by New York City's five-borough and six-ozone-monitor map (*Where was the air measured?*, June 2023 smoke
+fortnight, May–July aligned panels, stratified Poisson model RR 1.061 per 10 ppb O₃, and Sentinel-5P vs. ground NO₂)
+with **3 Explore stops** (an integrated **Glossary** of air-quality, satellite, and time-series terms; methodological
+verification; and study/custody boundaries):
 
 - **1 original Introduction note** preserved verbatim with its bundled diagram (`docs/ground-and-satellite-no2.svg`,
   contrasting Sentinel-5P TROPOMI tropospheric NO₂ columns against street-level monitors).
-- **11 illustrative draft notes** (explicitly marked *Draft for practitioner review*) completing the IMRaD outline:
-  study context and three linked study objectives under Introduction; data sources, digest-verification checks, and
-  time-series/spatial methods under Methods; three Results findings answering the three objectives across all six
-  workflows (2016–2025 ten-year series and June 2023 smoke episode, W4 adjusted Poisson regression reproducing `O₃` RR
-  `1.0609` [`1.0348–1.0877`] per `10 ppb`, five-borough ozone monitor map, and Sentinel-5P vs. ground NO₂ comparison);
-  and principal finding, methodological verification, and study/custody limitations under Discussion.
+- **12 illustrative draft notes** (explicitly marked *Draft for practitioner review*) completing the IMRaD outline and
+  a plain-language Glossary across all six workflows.
 
-All eight writable Publication draft parts (Title, Affiliations/keywords, structured Abstract, Conclusions, and Data
-availability) are populated as illustrative drafts for practitioner review.
+All writable Publication and Story Map draft parts (Title, Subtitle, Introduction, Affiliations/keywords, structured
+Abstract, Conclusions, About data and methods, Sources and credits, and Data availability) are populated as
+illustrative drafts for practitioner review.
+
+## Glossary
+
+| Term | Meaning in this example |
+| --- | --- |
+| **Ground-level ozone (O₃, ppb)** | Secondary photochemical pollutant formed from NOₓ and VOCs in sunlight, measured in parts per billion (ppb) at street-level monitors (EPA AQS parameter `44201`)—distinct from stratospheric ozone |
+| **NO₂ (ppb vs. mol m⁻²)** | Combustion-related airway irritant and ozone precursor; measured in **ppb** at street-level monitors and as a vertical tropospheric column in **mol m⁻²** (moles per square metre) by satellites |
+| **PM2.5 (µg/m³)** | Fine particulate matter ≤ 2.5 µm in aerodynamic diameter (micrograms per cubic metre); peaked at 190 µg/m³ in NYC on 7 June 2023 during Canadian wildfire smoke |
+| **EPA AQS** | U.S. EPA Air Quality System regulatory ambient monitoring network (six NYC ozone monitors and four NO₂ monitors here) |
+| **`lag02` / `_10` / `tmean_lag03`** | Moving averages across lag days 0–2 (`o3_lag02_10`, `pm25_lag02_10`, `no2_lag02_10`, scaled per +10 ppb or +10 µg/m³) and lag days 0–3 for daily mean temperature (`tmean_lag03`) |
+| **Syndromic surveillance (EpiQuery)** | NYC DOHMH daily ED counts for ages 5–17 matching asthma/wheezing/reactive-airway chief complaints or ICD-10 `J45` (asthma) / `R06.2` (wheezing); timely surveillance signal, not confirmed clinical diagnoses |
+| **Time-stratified Poisson regression** | Count regression stratified across 840 year–month–weekday strata (10 years × 12 months × 7 weekdays), controlling by design for long-term trends, seasonality, and weekday visit patterns |
+| **Rate ratio (RR, 95% CI)** | Multiplicative change in daily ED visits per exposure contrast (O₃ RR `1.061`, 95% CI `1.035–1.088` per +10 ppb, ~6.1% higher daily visits) |
+| **Temperature spline** | Smooth nonlinear curve fitted to `tmean_lag03` controlling for heat and cold effects without assuming linearity |
+| **HAC standard errors** | Heteroskedasticity- and autocorrelation-consistent variance estimator protecting 95% CIs against overdispersion and day-to-day serial correlation |
+| **Sentinel-5P / TROPOMI** | ESA Copernicus satellite instrument providing daily afternoon (~13:30 local) tropospheric NO₂ retrievals (~3.5 × 5.5 km pixels) queried via STAC from Microsoft Planetary Computer (`sentinel-5p-l2-netcdf`) |
+| **`qa_value` (≥ 0.75) & named gaps** | Copernicus retrieval quality score (0–1); pixels below 0.75 (typically clouds) are flagged and kept distinct from *no overpass*, *no retrieval*, and *no ground reading* (e.g., Queens College 2 on 3–5 June 2023) |
+| **Ecological / citywide design** | Pairs citywide daily ED counts with citywide monitor averages; estimates population-level temporal associations rather than individual exposure or hospital catchments |
 
 ## What this does not establish
 
