@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 710" width="400" height="710" role="img" aria-labelledby="t d" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <title id="t">From a question to matched monitor readings</title>
+  <desc id="d">Four boxes joined by downward arrows showing how Workflow 6 reads Sentinel-5P without downloading whole satellite archives. 1. Find satellite products maps NO₂ to Copernicus Sentinel-5P Level-2 tropospheric NO₂ on Microsoft Planetary Computer with no account required. 2. Search a satellite catalog queries NYC coordinates for 1 to 14 June 2023 and keeps 19 offline (OFFL) orbits so no overpass is counted twice. 3. Sample a raster streams only the nearest pixel at each of the four NYC NO₂ monitors (roughly 10 to 15 MB per orbit) and labels gaps: no overpass, no retrieval, or below quality threshold. 4. Relate a column from another table matches daily ground NO₂ in ppb onto satellite rows by site and date, preserving Queens College 2 rows from 3 to 5 June as no ground reading.</desc>
+  <rect width="400" height="710" fill="#ffffff"/>
+
+  <text x="20" y="30" font-size="19.5" font-weight="700" fill="#1a1a1a">How Sentinel-5P files are read</text>
+  <text x="20" y="52" font-size="14.5" fill="#4a4a4a">No full archive downloaded; only monitor pixels.</text>
+
+  <!-- Step 1 -->
+  <rect x="16" y="72" width="368" height="122" rx="6" fill="#ffffff" stroke="#8a8a8a" stroke-width="1.5"/>
+  <text x="32" y="98" font-size="15.5" font-weight="700" fill="#0b4f8a">1. Find satellite products</text>
+  <text x="32" y="122" font-size="14.5" fill="#1a1a1a">The topic “NO2” resolves to Copernicus</text>
+  <text x="32" y="143" font-size="14.5" fill="#1a1a1a">Sentinel-5P L2 tropospheric NO₂ on</text>
+  <text x="32" y="164" font-size="14.5" fill="#1a1a1a">Microsoft Planetary Computer (open access,</text>
+  <text x="32" y="185" font-size="14.5" fill="#4a4a4a">no account or API key required).</text>
+
+  <path d="M200 198 v20 m-7 -8 l7 8 l7 -8" fill="none" stroke="#1a1a1a" stroke-width="1.5"/>
+
+  <!-- Step 2 -->
+  <rect x="16" y="224" width="368" height="122" rx="6" fill="#ffffff" stroke="#8a8a8a" stroke-width="1.5"/>
+  <text x="32" y="250" font-size="15.5" font-weight="700" fill="#0b4f8a">2. Search a satellite catalog</text>
+  <text x="32" y="274" font-size="14.5" fill="#1a1a1a">NYC extent (−74.26 to −73.70, 40.49 to 40.92)</text>
+  <text x="32" y="295" font-size="14.5" fill="#1a1a1a">for 1–14 June 2023 lists every STAC item.</text>
+  <text x="32" y="316" font-size="14.5" fill="#1a1a1a">Keeping the 19 offline (OFFL) orbits avoids</text>
+  <text x="32" y="337" font-size="14.5" fill="#4a4a4a">counting near-real-time overpasses twice.</text>
+
+  <path d="M200 350 v20 m-7 -8 l7 8 l7 -8" fill="none" stroke="#1a1a1a" stroke-width="1.5"/>
+
+  <!-- Step 3 -->
+  <rect x="16" y="376" width="368" height="134" rx="6" fill="#ffffff" stroke="#8a8a8a" stroke-width="1.5"/>
+  <text x="32" y="402" font-size="15.5" font-weight="700" fill="#0b4f8a">3. Sample a raster (at points)</text>
+  <text x="32" y="426" font-size="14.5" fill="#1a1a1a">Reads only the HDF5/NetCDF chunks needed</text>
+  <text x="32" y="447" font-size="14.5" fill="#1a1a1a">for the four NO₂ monitors (~10–15 MB/orbit).</text>
+  <text x="32" y="468" font-size="14.5" fill="#1a1a1a">Keeps values with qa_value ≥ 0.75; names</text>
+  <text x="32" y="489" font-size="14.5" fill="#4a4a4a">no overpass, no retrieval, or low quality.</text>
+
+  <path d="M200 514 v20 m-7 -8 l7 8 l7 -8" fill="none" stroke="#1a1a1a" stroke-width="1.5"/>
+
+  <!-- Step 4 -->
+  <rect x="16" y="540" width="368" height="146" rx="6" fill="#ffffff" stroke="#8a8a8a" stroke-width="1.5"/>
+  <text x="32" y="566" font-size="15.5" font-weight="700" fill="#0b4f8a">4. Relate &amp; chart side by side</text>
+  <text x="32" y="590" font-size="14.5" fill="#1a1a1a">Brings daily ground NO₂ (ppb) onto each</text>
+  <text x="32" y="611" font-size="14.5" fill="#1a1a1a">satellite row by site + date, preserving</text>
+  <text x="32" y="632" font-size="14.5" fill="#1a1a1a">Queens College 2 gaps (3–5 June) as</text>
+  <text x="32" y="653" font-size="14.5" fill="#1a1a1a">“no ground reading” — then plots daily dots</text>
+  <text x="32" y="674" font-size="14.5" fill="#4a4a4a">and a matched ground-vs-satellite scatter.</text>
+</svg>

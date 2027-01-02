@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 760" width="400" height="760" role="img" aria-labelledby="t d" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <title id="t">What Sentinel-5P (TROPOMI) sees</title>
+  <desc id="d">Copernicus Sentinel-5 Precursor orbits Earth at 824 km in a polar sun-synchronous orbit, passing over New York City once a day around 13:30 local solar time. Its TROPOMI spectrometer sweeps a 2,600 km swath in pixels of about 3.5 by 5.5 km at nadir. Using ultraviolet and visible sunlight absorption around 405 to 465 nm, it retrieves the vertical tropospheric NO₂ column in mol/m² from ground to roughly 10 to 15 km altitude, keeping only pixels with qa_value at least 0.75 to screen clouds and dense smoke. Ground EPA monitors sample street-level air continuously in ppb.</desc>
+  <rect width="400" height="760" fill="#ffffff"/>
+
+  <!-- Header -->
+  <text x="20" y="30" font-size="20" font-weight="700" fill="#1a1a1a">What Sentinel-5P sees</text>
+  <text x="20" y="56" font-size="15" fill="#4a4a4a">ESA Copernicus Sentinel-5 Precursor (TROPOMI),</text>
+  <text x="20" y="76" font-size="15" fill="#4a4a4a">launched 2017 · 824 km sun-synchronous orbit,</text>
+  <text x="20" y="96" font-size="15" fill="#4a4a4a">one ascending overpass daily (~13:30 local).</text>
+
+  <!-- Orbit diagram -->
+  <circle cx="200" cy="186" r="64" fill="none" stroke="#8a8a8a" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <circle cx="200" cy="186" r="36" fill="#dbe8f5" stroke="#0b4f8a" stroke-width="1.5"/>
+  <text x="200" y="191" font-size="15" font-weight="600" fill="#0b4f8a" text-anchor="middle">Earth</text>
+  <!-- Satellite badge -->
+  <rect x="172" y="109" width="56" height="24" rx="4" fill="#0b4f8a"/>
+  <text x="200" y="126" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">S5P</text>
+  <rect x="148" y="115" width="20" height="12" rx="2" fill="#4a7fb5"/>
+  <rect x="232" y="115" width="20" height="12" rx="2" fill="#4a7fb5"/>
+  <text x="266" y="126" font-size="13" fill="#4a4a4a">824 km</text>
+  <text x="266" y="143" font-size="13" fill="#4a4a4a">~13:30 local</text>
+
+  <!-- Swath & Pixel section -->
+  <text x="20" y="284" font-size="15" font-weight="600" fill="#1a1a1a">Wide 2,600 km swath → daily global cover,</text>
+  <text x="20" y="304" font-size="15" font-weight="600" fill="#1a1a1a">in pixels of ~3.5 × 5.5 km at nadir.</text>
+
+  <rect x="20" y="320" width="360" height="92" rx="6" fill="#f5f7fa" stroke="#c5d0dc" stroke-width="1.5"/>
+  <!-- Grid of pixels -->
+  <g stroke="#9bb3cc" stroke-width="1" fill="#e6eff8">
+    <rect x="40" y="336" width="34" height="24"/><rect x="74" y="336" width="34" height="24"/><rect x="108" y="336" width="34" height="24"/><rect x="142" y="336" width="34" height="24"/>
+    <rect x="40" y="360" width="34" height="24"/><rect x="74" y="360" width="34" height="24" fill="#f5e3cc" stroke="#a6611a" stroke-width="2"/><rect x="108" y="360" width="34" height="24"/><rect x="142" y="360" width="34" height="24"/>
+  </g>
+  <circle cx="96" cy="374" r="4" fill="#b2151a"/>
+  <text x="192" y="352" font-size="14" font-weight="700" fill="#7a4512">1 pixel (~3.5 × 5.5 km)</text>
+  <text x="192" y="372" font-size="13.5" fill="#333">Nearest pixel centre to</text>
+  <text x="192" y="390" font-size="13.5" fill="#333">each NYC monitor (red dot)</text>
+
+  <!-- Retrieval band & column -->
+  <text x="20" y="446" font-size="15" font-weight="600" fill="#1a1a1a">UV–Vis sunlight retrieval (405–465 nm):</text>
+  <text x="20" y="466" font-size="15" fill="#4a4a4a">counts NO₂ molecules through the whole</text>
+  <text x="20" y="486" font-size="15" fill="#4a4a4a">troposphere (ground to ~10–15 km).</text>
+
+  <!-- Two comparison cards -->
+  <rect x="20" y="504" width="174" height="114" rx="6" fill="#fcf6ee" stroke="#a6611a" stroke-width="1.5"/>
+  <text x="32" y="528" font-size="14.5" font-weight="700" fill="#7a4512">Satellite column</text>
+  <text x="32" y="550" font-size="13.5" fill="#1a1a1a">Unit: mol m⁻²</text>
+  <text x="32" y="570" font-size="13.5" fill="#4a4a4a">One afternoon snapshot</text>
+  <text x="32" y="588" font-size="13.5" fill="#4a4a4a">Vertical column integral</text>
+  <text x="32" y="606" font-size="13.5" fill="#4a4a4a">Blocked by cloud/smoke</text>
+
+  <rect x="206" y="504" width="174" height="114" rx="6" fill="#fdf2f2" stroke="#b2151a" stroke-width="1.5"/>
+  <text x="218" y="528" font-size="14.5" font-weight="700" fill="#b2151a">EPA monitor</text>
+  <text x="218" y="550" font-size="13.5" fill="#1a1a1a">Unit: ppb (volume)</text>
+  <text x="218" y="570" font-size="13.5" fill="#4a4a4a">Continuous 24-h record</text>
+  <text x="218" y="588" font-size="13.5" fill="#4a4a4a">Air at rooftop inlet</text>
+  <text x="218" y="606" font-size="13.5" fill="#4a4a4a">Unaffected by cloud</text>
+
+  <!-- Quality screening bar -->
+  <rect x="20" y="636" width="360" height="104" rx="6" fill="#f4f6f9" stroke="#8a9bb0" stroke-width="1.5"/>
+  <text x="34" y="660" font-size="14.5" font-weight="700" fill="#0b4f8a">Quality rule: qa_value ≥ 0.75</text>
+  <rect x="34" y="674" width="248" height="14" rx="3" fill="#e2e6ec"/>
+  <rect x="220" y="674" width="62" height="14" rx="3" fill="#0b4f8a"/>
+  <text x="34" y="706" font-size="13" fill="#4a4a4a">0.0 (cloud/smoke)</text>
+  <text x="218" y="706" font-size="13" font-weight="700" fill="#0b4f8a">0.75 → 1.0 kept</text>
+  <text x="34" y="726" font-size="13" fill="#4a4a4a">Flagged rows stay visible with named gap reasons.</text>
+</svg>

@@ -13,12 +13,12 @@ workflows and the description of where the table comes from.
 
 | Workflow | Nodes | What it shows |
 | --- | --- | --- |
-| What happened during the June 2023 smoke? | 4 | Daily visits, 1 to 14 June 2023, as bars, and the same days with ozone and PM2.5 |
+| What happened during the June 2023 smoke? | 4 | Daily visits, 1 to 14 June 2023, as bars with the 6–8 June Quebec wildfire smoke plume shaded, and the same days with ozone and PM2.5 |
 | How many visits were there each day over ten years? | 2 | All 3,653 days as a table |
-| Did visits move with the air? | 3 | Visits, ozone, PM2.5 and temperature, May to July 2023, one panel each on one date axis, 1 to 14 June shaded. Timing, not effect |
+| Did visits move with the air? | 6 | Four aligned panels (visits, ozone, PM2.5, temperature, May–July 2023, 1–14 June shaded) plus a daily O₃ vs. asthma visits scatter plot shaded by temperature—showing timing and seasonality, not causal effect |
 | How much does ozone raise visits? | 3 | The authors' model: Poisson regression with 840 year-month-weekday strata, a temperature spline and HAC intervals. 1.061 (1.035–1.088) per 10 ppb, as published |
 | Where was the air measured? | 5 | The study area: the five boroughs, with the six ozone monitors whose daily readings the study averages. The map opens the write-up, under Introduction |
-| Did the satellite see the city's NO₂? | 9 | Sentinel-5P's tropospheric NO₂ at the four NO₂ monitors, 1 to 14 June 2023, each day's overpass beside the monitor's own reading, matched on monitor and day; where there is no usable satellite value, which gap it is |
+| Did the satellite see the city's NO₂? | 12 | Sentinel-5P's tropospheric NO₂ at the four NO₂ monitors, 1 to 14 June 2023: gap-preserving side-by-side table, daily overpass dot plot by monitor, and matched ground NO₂ (ppb) vs. satellite column (mol m⁻²) scatter plot |
 
 **Opening it:** the table node says its rows are not kept in the project. Choose **Fetch the table**: Fieldwork
 downloads the authors' package from Zenodo, about 9 MB, checks both digests and reads the daily table. Then run.
@@ -64,16 +64,23 @@ There is no published or preprint paper; these are the authors' archived outputs
 The project targets **Publication** (`publication`) and **Story Map** (`story-map`), assembled on Fieldwork's live
 canvas without fetching or embedding any restricted NYC.gov counts or EPA monitor readings (`0` embedded table rows).
 
-It carries **13 authored notes** across Introduction, Methods, Results, and Discussion, plus a **5-chapter Story Map**
+It carries **18 authored notes** across Introduction, Methods, Results, and Discussion, plus a **5-chapter Story Map**
 backed by New York City's five-borough and six-ozone-monitor map (*Where was the air measured?*, June 2023 smoke
-fortnight, May–July aligned panels, stratified Poisson model RR 1.061 per 10 ppb O₃, and Sentinel-5P vs. ground NO₂)
-with **3 Explore stops** (an integrated **Glossary** of air-quality, satellite, and time-series terms; methodological
-verification; and study/custody boundaries):
+fortnight with 6–8 June shaded, May–July aligned panels and O₃ scatter, stratified Poisson model RR 1.061 per 10 ppb O₃,
+and Sentinel-5P vs. ground NO₂) with **8 Explore stops**:
 
-- **1 original Introduction note** preserved verbatim with its bundled diagram (`docs/ground-and-satellite-no2.svg`,
-  contrasting Sentinel-5P TROPOMI tropospheric NO₂ columns against street-level monitors).
-- **12 illustrative draft notes** (explicitly marked *Draft for practitioner review*) completing the IMRaD outline and
-  a plain-language Glossary across all six workflows.
+- **Glossary** of air-quality, UV-photometry, satellite, and time-series terms.
+- **June 2023 Quebec wildfire smoke plume from space** (`docs/goes16-quebec-smoke-2023-06-07.jpg`, NOAA GOES-16 / NASA
+  Earth Observatory, 7 June 2023, Public Domain).
+- **What EPA rooftop ozone monitors look like and measure** (`docs/epa-ozone-monitoring-station.jpg`, CC BY-SA 2.0,
+  `brewbooks`, explaining 254 nm UV photometry and daily 8-hour max ppb).
+- **What Sentinel-5P (TROPOMI) sees** (`docs/story-what-sentinel-5p-sees.svg`: 824 km orbit, ~13:30 overpass, 2,600 km
+  swath, ~3.5 × 5.5 km pixels, UV–Vis DOAS tropospheric column in `mol m⁻²`, `qa_value ≥ 0.75`).
+- **Original Introduction cross-section diagram** (`docs/ground-and-satellite-no2.svg`, preserved verbatim, contrasting
+  Sentinel-5P tropospheric columns against street-level EPA inlets).
+- **How the Sentinel-5P files are found and read** (`docs/story-finding-sentinel-5p-files.svg`: four-step Planetary
+  Computer STAC, 19 OFFL orbits, HTTP range streaming, and gap-preserving `relate_table`).
+- **Methodological verification** and **Study boundaries & data custody**.
 
 All writable Publication and Story Map draft parts (Title, Subtitle, Introduction, Affiliations/keywords, structured
 Abstract, Conclusions, About data and methods, Sources and credits, and Data availability) are populated as
@@ -108,7 +115,11 @@ illustrative drafts for practitioner review.
 | --- | --- |
 | `fieldwork-project.json.gz` | The Fieldwork project: six workflows, remote fetch descriptors, five borough outlines, the original Introduction diagram note, Publication target, and illustrative draft notes; no counts and no monitor readings |
 | `provenance.json` | The fetch: URL, the file inside the package, both digests |
-| `docs/ground-and-satellite-no2.svg` | The diagram in the Introduction's note: what a monitor and the satellite each measure, and how the sixth workflow puts them side by side |
+| `docs/ground-and-satellite-no2.svg` | Cross-section diagram: what a ground monitor (`ppb`) and Sentinel-5P (`mol m⁻²`) each measure, and how Workflow 6 puts them side by side |
+| `docs/goes16-quebec-smoke-2023-06-07.jpg` | NOAA GOES-16 true-color satellite image of the 7 June 2023 Quebec wildfire smoke plume over NYC (NASA Earth Observatory, Public Domain) |
+| `docs/epa-ozone-monitoring-station.jpg` | U.S. EPA NAMS/SLAMS regulatory ambient air-quality monitoring station photo (Reno, NV; `brewbooks`, CC BY-SA 2.0) |
+| `docs/story-what-sentinel-5p-sees.svg` | Explore diagram: Sentinel-5P (TROPOMI) orbit, swath, ~3.5 × 5.5 km pixels, UV–Vis retrieval, and `qa_value ≥ 0.75` screen |
+| `docs/story-finding-sentinel-5p-files.svg` | Explore diagram: how Workflow 6 finds, filters (19 OFFL orbits), streams, relates, and charts Sentinel-5P NO₂ without downloading whole archives |
 | `manual.json` | How to build all six workflows by hand, step by step. Fieldwork shows it in the Manual tab, and its from-scratch test performs it |
 
 ## References

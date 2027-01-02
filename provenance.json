@@ -18,7 +18,44 @@
   },
   "licence": {
     "authorsMaterials": "CC-BY-4.0",
-    "counts": "NYC DOHMH; NYC.gov terms reserve all rights; not redistributed here"
+    "counts": "NYC DOHMH; NYC.gov terms reserve all rights; not redistributed here",
+    "bundledMedia": [
+      {
+        "file": "docs/goes16-quebec-smoke-2023-06-07.jpg",
+        "sha256": "f3783bc09a98ed808559737b827c619554aa77d23492a30c7d0b44cef1ef1ec5",
+        "bytes": 176696,
+        "source": "https://commons.wikimedia.org/wiki/File:Namsmoke_goes_2023158_lrg.jpg",
+        "author": "NASA Earth Observatory image by Lauren Dauphin, using GOES-16 imagery courtesy of NOAA and NESDIS",
+        "captured": "2023-06-07",
+        "licence": "Public domain (U.S. Government work)"
+      },
+      {
+        "file": "docs/epa-ozone-monitoring-station.jpg",
+        "sha256": "7379ebbe032a5332d95ac27e92d6a632983cb782b05974c2d34fad7ff2ba9886",
+        "bytes": 129566,
+        "source": "https://commons.wikimedia.org/wiki/File:Air_Monitoring_station,_Reno,_Nevada.jpg",
+        "author": "brewbooks (Wikimedia Commons)",
+        "licence": "CC BY-SA 2.0 (https://creativecommons.org/licenses/by-sa/2.0/)"
+      },
+      {
+        "file": "docs/ground-and-satellite-no2.svg",
+        "sha256": "3369cc8675032a5c39da306d42ec76c073d13ff864bfff5fcd3e25b23bcaf6a3",
+        "bytes": 9051,
+        "licence": "Original diagram created for this example"
+      },
+      {
+        "file": "docs/story-what-sentinel-5p-sees.svg",
+        "sha256": "30d85dfa52ddb62a953624f1c59217aaceffc188c2a72d4159426cb33785bd9e",
+        "bytes": 5535,
+        "licence": "Original diagram created for this example"
+      },
+      {
+        "file": "docs/story-finding-sentinel-5p-files.svg",
+        "sha256": "0bc2f16af1d2aef8074931b60f4a5aa0cb99f22eac5618ebe573b22ea46162ff",
+        "bytes": 4381,
+        "licence": "Original diagram created for this example"
+      }
+    ]
   },
   "checks": {
     "rows": 3653,

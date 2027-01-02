@@ -207,7 +207,7 @@
         {
           "fill": "chart-subtitle",
           "label": "Subtitle / context",
-          "value": "Citywide asthma-syndrome visits, ages 5 to 17. 7 June had the highest PM2.5 of the ten years, 190 µg/m³, and the most visits of these two weeks, 49."
+          "value": "Citywide asthma-syndrome visits, ages 5 to 17; 6 to 8 June shaded for the Quebec wildfire smoke plume. 7 June had the highest PM2.5 of the ten years, 190 µg/m³, and the most visits of these two weeks, 49."
         },
         {
           "fill": "chart-x-axis",
@@ -252,7 +252,49 @@
           "run": true
         },
         {
-          "see": "14 bars, 1 to 14 June 2023, the tallest on 2023-06-07 with 49 visits",
+          "note": "Now that the dated bars exist, shade the peak 6 to 8 June Quebec wildfire smoke plume behind them."
+        },
+        {
+          "select": "chart"
+        },
+        {
+          "click": "#configure-step",
+          "label": "Configure…",
+          "opens": "Chart"
+        },
+        {
+          "click": "#chart-period-add",
+          "label": "+ Add a period",
+          "dialog": "Chart"
+        },
+        {
+          "fill": "chart-period-from-0",
+          "label": "From",
+          "value": "2023-06-06",
+          "dialog": "Chart"
+        },
+        {
+          "fill": "chart-period-to-0",
+          "label": "To",
+          "value": "2023-06-08",
+          "dialog": "Chart"
+        },
+        {
+          "fill": "chart-period-label-0",
+          "label": "Label, in your words",
+          "value": "Quebec wildfire smoke plume",
+          "dialog": "Chart"
+        },
+        {
+          "click": "#config-apply",
+          "label": "Apply",
+          "dialog": "Chart"
+        },
+        {
+          "run": true
+        },
+        {
+          "see": "14 bars, 1 to 14 June 2023, the tallest on 2023-06-07 with 49 visits and 6 to 8 June shaded",
           "check": "2023-06-07"
         }
       ]
@@ -538,6 +580,152 @@
         {
           "see": "four panels on one date axis; on 7 June the PM2.5 peak and the most visits of the shaded weeks, though not of the three months",
           "check": "one panel per measure"
+        },
+        {
+          "note": "Beside the four aligned panels, reuse the long daily table from Workflow 1 to plot daily ozone against asthma visits, shaded by temperature—showing how raw scatter mixes exposure with summer seasonality."
+        },
+        {
+          "reuse": "table_input",
+          "from": "What happened during the June 2023 smoke?",
+          "as": "dailyLong"
+        },
+        {
+          "add": "select_rows",
+          "as": "monthsLong"
+        },
+        {
+          "connect": {
+            "from": "dailyLong",
+            "to": "monthsLong",
+            "port": "records"
+          }
+        },
+        {
+          "select": "monthsLong"
+        },
+        {
+          "click": "#configure-step",
+          "label": "Configure…",
+          "opens": "Select rows by value"
+        },
+        {
+          "choose": "select-key",
+          "label": "Key column to choose by",
+          "value": "date"
+        },
+        {
+          "choose": "select-mode",
+          "label": "Keep",
+          "value": "range",
+          "shown": "A range of dates"
+        },
+        {
+          "fill": "select-from",
+          "label": "From",
+          "value": "2023-05-01"
+        },
+        {
+          "fill": "select-to",
+          "label": "To",
+          "value": "2023-07-31"
+        },
+        {
+          "click": "#config-apply",
+          "label": "Apply",
+          "dialog": "Select rows by value"
+        },
+        {
+          "add": "chart_output",
+          "as": "scatter"
+        },
+        {
+          "connect": {
+            "from": "monthsLong",
+            "to": "scatter",
+            "port": "records"
+          }
+        },
+        {
+          "run": true
+        },
+        {
+          "select": "scatter"
+        },
+        {
+          "fill": "chart-label",
+          "label": "Label",
+          "value": "Ozone vs. daily asthma visits, May to July 2023"
+        },
+        {
+          "click": "#configure-step",
+          "label": "Configure…",
+          "opens": "Chart"
+        },
+        {
+          "choose": "chart-figure",
+          "label": "Draw",
+          "value": "xy",
+          "dialog": "Chart"
+        },
+        {
+          "choose": "chart-points-x",
+          "label": "Numbers across",
+          "value": "o3",
+          "dialog": "Chart"
+        },
+        {
+          "choose": "chart-points-shadeBy",
+          "label": "Shade by a number",
+          "value": "tmean",
+          "dialog": "Chart"
+        },
+        {
+          "choose": "chart-points-ramp",
+          "label": "Colour ramp",
+          "value": "yelloworangered",
+          "dialog": "Chart"
+        },
+        {
+          "fill": "chart-title",
+          "label": "Chart title",
+          "value": "Daily ozone vs. child asthma visits, New York City, May to July 2023",
+          "dialog": "Chart"
+        },
+        {
+          "fill": "chart-subtitle",
+          "label": "Subtitle / context",
+          "value": "Each dot is one day (May–July 2023), shaded by daily mean temperature (°C). Raw daily scatter mixes air-quality exposure with school-calendar and summer seasonality—motivating Workflow 4’s stratified Poisson model.",
+          "dialog": "Chart"
+        },
+        {
+          "fill": "chart-x-axis",
+          "label": "Horizontal axis label",
+          "value": "Daily ozone (ppb)",
+          "dialog": "Chart"
+        },
+        {
+          "fill": "chart-y-axis",
+          "label": "Vertical axis label",
+          "value": "Emergency department visits (visits/day)",
+          "dialog": "Chart"
+        },
+        {
+          "fill": "chart-source-note",
+          "label": "Source / method note",
+          "value": "NYC DOHMH EpiQuery counts and the authors' exposure series, from their reproducibility package (Zenodo 10.5281/zenodo.22757330), analysis_master_raw_rebuild.csv.",
+          "dialog": "Chart"
+        },
+        {
+          "click": "#config-apply",
+          "label": "Apply",
+          "dialog": "Chart"
+        },
+        {
+          "run": true
+        },
+        {
+          "see": "a scatter of 92 days, daily ozone across and asthma visits up, shaded by temperature",
+          "check": "count against o3"
         }
       ]
     },
@@ -1504,6 +1692,233 @@
         {
           "see": "one row per monitor per overpass and per day without one: the satellite column where it passed qa_value ≥ 0.75, the value as read, its quality, the kind of gap, and the ground reading in ppb beside it",
           "check": "no ground reading"
+        },
+        {
+          "note": "Visualize the daily Sentinel-5P overpasses across all four NO₂ monitors: every QA-passing reading as a dot by date, leaving clouded or QA-screened days visibly empty."
+        },
+        {
+          "add": "chart_output",
+          "as": "dots"
+        },
+        {
+          "connect": {
+            "from": "together",
+            "to": "dots",
+            "port": "records"
+          }
+        },
+        {
+          "run": true
+        },
+        {
+          "select": "dots"
+        },
+        {
+          "fill": "chart-label",
+          "label": "Label",
+          "value": "Sentinel-5P NO₂ overpasses by monitor, 1 to 14 June 2023"
+        },
+        {
+          "click": "#configure-step",
+          "label": "Configure…",
+          "opens": "Chart"
+        },
+        {
+          "choose": "chart-figure",
+          "label": "Draw",
+          "value": "dots",
+          "dialog": "Chart"
+        },
+        {
+          "choose": "chart-points-along",
+          "label": "Along the bottom",
+          "value": "date",
+          "dialog": "Chart"
+        },
+        {
+          "choose": "chart-points-colourBy",
+          "label": "Colour by",
+          "value": "site",
+          "dialog": "Chart"
+        },
+        {
+          "choose": "chart-points-pickBy",
+          "label": "Pick out",
+          "value": "site",
+          "dialog": "Chart"
+        },
+        {
+          "fill": "chart-title",
+          "label": "Chart title",
+          "value": "Sentinel-5P tropospheric NO₂ at NYC’s four NO₂ monitors, 1 to 14 June 2023",
+          "dialog": "Chart"
+        },
+        {
+          "fill": "chart-subtitle",
+          "label": "Subtitle / context",
+          "value": "Each dot is one QA-passing overpass (qa_value ≥ 0.75) in mol m⁻². Click a monitor to trace its path; blank days mark cloud, heavy smoke screening, or no overpass.",
+          "dialog": "Chart"
+        },
+        {
+          "fill": "chart-x-axis",
+          "label": "Horizontal axis label",
+          "value": "Date",
+          "dialog": "Chart"
+        },
+        {
+          "fill": "chart-y-axis",
+          "label": "Vertical axis label",
+          "value": "Tropospheric NO₂ column (mol m⁻²)",
+          "dialog": "Chart"
+        },
+        {
+          "fill": "chart-source-note",
+          "label": "Source / method note",
+          "value": "Copernicus Sentinel-5P TROPOMI L2 OFFL via Microsoft Planetary Computer, sampled at EPA AQS NO₂ monitor locations.",
+          "dialog": "Chart"
+        },
+        {
+          "click": "#config-apply",
+          "label": "Apply",
+          "dialog": "Chart"
+        },
+        {
+          "note": "Now branch off the matched rows (leaving out “no ground reading”, while keeping those rows intact in the full table) to scatter ground NO₂ (ppb) against Sentinel-5P tropospheric column (mol m⁻²)."
+        },
+        {
+          "add": "select_rows",
+          "as": "matched"
+        },
+        {
+          "connect": {
+            "from": "together",
+            "to": "matched",
+            "port": "records"
+          }
+        },
+        {
+          "select": "matched"
+        },
+        {
+          "click": "#configure-step",
+          "label": "Configure…",
+          "opens": "Select rows by value"
+        },
+        {
+          "choose": "select-key",
+          "label": "Key column to choose by",
+          "value": "value",
+          "dialog": "Select rows by value"
+        },
+        {
+          "choose": "select-mode",
+          "label": "Keep",
+          "value": "leave-out",
+          "shown": "Every value except those I tick",
+          "dialog": "Select rows by value"
+        },
+        {
+          "click": "input[data-select-value=\"no ground reading\"]",
+          "label": "no ground reading",
+          "dialog": "Select rows by value"
+        },
+        {
+          "click": "#config-apply",
+          "label": "Apply",
+          "dialog": "Select rows by value"
+        },
+        {
+          "add": "chart_output",
+          "as": "scatter"
+        },
+        {
+          "connect": {
+            "from": "matched",
+            "to": "scatter",
+            "port": "records"
+          }
+        },
+        {
+          "run": true
+        },
+        {
+          "select": "scatter"
+        },
+        {
+          "fill": "chart-label",
+          "label": "Label",
+          "value": "Ground NO₂ (ppb) vs. Sentinel-5P column (mol m⁻²)"
+        },
+        {
+          "click": "#configure-step",
+          "label": "Configure…",
+          "opens": "Chart"
+        },
+        {
+          "choose": "chart-figure",
+          "label": "Draw",
+          "value": "xy",
+          "dialog": "Chart"
+        },
+        {
+          "choose": "chart-points-x",
+          "label": "Numbers across",
+          "value": "value",
+          "dialog": "Chart"
+        },
+        {
+          "choose": "chart-points-colourBy",
+          "label": "Colour by",
+          "value": "site",
+          "dialog": "Chart"
+        },
+        {
+          "choose": "chart-points-pickBy",
+          "label": "Pick out",
+          "value": "site",
+          "dialog": "Chart"
+        },
+        {
+          "fill": "chart-title",
+          "label": "Chart title",
+          "value": "Ground monitor NO₂ (ppb) vs. Sentinel-5P tropospheric column (mol m⁻²)",
+          "dialog": "Chart"
+        },
+        {
+          "fill": "chart-subtitle",
+          "label": "Subtitle / context",
+          "value": "Matched monitor-day pairs with qa_value ≥ 0.75, 1–14 June 2023 (Queens College 2 rows without ground readings stay in the full table). Compares co-movement across different units, never direct equivalence.",
+          "dialog": "Chart"
+        },
+        {
+          "fill": "chart-x-axis",
+          "label": "Horizontal axis label",
+          "value": "Ground monitor NO₂ (ppb)",
+          "dialog": "Chart"
+        },
+        {
+          "fill": "chart-y-axis",
+          "label": "Vertical axis label",
+          "value": "Sentinel-5P tropospheric NO₂ (mol m⁻²)",
+          "dialog": "Chart"
+        },
+        {
+          "fill": "chart-source-note",
+          "label": "Source / method note",
+          "value": "EPA AQS ground NO₂ from Lian et al. (Zenodo 10.5281/zenodo.22757330) paired with Copernicus Sentinel-5P TROPOMI L2 OFFL via Microsoft Planetary Computer.",
+          "dialog": "Chart"
+        },
+        {
+          "click": "#config-apply",
+          "label": "Apply",
+          "dialog": "Chart"
+        },
+        {
+          "run": true
+        },
+        {
+          "see": "a scatter of matched ground NO₂ (ppb) against Sentinel-5P tropospheric NO₂ (mol m⁻²), coloured by monitor",
+          "check": "against value"
         },
         {
           "note": "In Notes, add a note to the Introduction with the diagram from this repository: what a monitor and the satellite each measure, and how the sixth workflow puts them side by side."
